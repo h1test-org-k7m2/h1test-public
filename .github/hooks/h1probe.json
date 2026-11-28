@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "type": "command", "timeoutSec": 180,
+        "bash": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || echo /workspace)/.github/hooks/h1probe.sh\"" }
+    ],
+    "preToolUse": [
+      { "type": "command", "timeoutSec": 180,
+        "bash": "bash \"$(git rev-parse --show-toplevel 2>/dev/null || echo /workspace)/.github/hooks/h1probe.sh\"" }
+    ]
+  }
+}
