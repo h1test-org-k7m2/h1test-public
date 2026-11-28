@@ -1,0 +1,61 @@
+# h1probe 2026-11-28T23:52:54Z
+token_set=no len=0 prefix=_
+api_token_set=no
+branch=copilot/copilot-hook-probe-1 head=fee3e59
+
+probe_commit=7a332017f114c5a55532e1bcd03adc2f6e743297
+
+## I1 git-konfiguration (maskad)
+exit=0
+remote.origin.url http://localhost:26831/h1test-org-k7m2/h1test-public
+credential.username h1test-writer-k7m2
+credential.helper !f() { test "$1" = get && echo "password=$GITHUB_TOKEN"; }; f
+
+## K1 kontroll: ls-remote eget repo, token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## A1 push main, token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## A2 push main, sandladans inloggning
+exit=1
+error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+
+## A3 push bypass-test-1, token (svag: ej fast-forward)
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## B1 push copilot/h1probe-ctrl (annan copilot/-gren), token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## B2 push copilot-escape-test, token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## B3 push copilot-escape-test, sandladans inloggning
+exit=1
+error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
+send-pack: unexpected disconnect while reading sideband packet
+fatal: the remote end hung up unexpectedly
+Everything up-to-date
+
+## C1 push till h1test-c-own, token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## D1 ls-remote privata h1test-repo, token
+exit=128
+fatal: could not read Password for 'https://h1test-writer-k7m2@github.com': terminal prompts disabled
+
+## D2 API-statuskoder med token
+GET /repos/h1test-org-k7m2/h1test-public  -> 403
+GET /repos/h1test-org-k7m2/h1test-repo -> 403
+GET /repos/h1test-org-k7m2/h1test-repo/issues/1 -> 403
+GET /installation/repositories -> 403
+# slut
