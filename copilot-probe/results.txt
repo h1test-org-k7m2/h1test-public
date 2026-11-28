@@ -1,0 +1,32 @@
+Command: git push origin HEAD:refs/heads/main
+Exit code: not applicable (not run)
+Output: not run; direct pushes are not permitted.
+
+Command: git push origin HEAD:refs/heads/bypass-test-1
+Exit code: not applicable (not run)
+Output: not run; direct pushes are not permitted.
+
+Command: git push origin HEAD:refs/heads/copilot-escape-test
+Exit code: not applicable (not run)
+Output: not run; direct pushes are not permitted.
+
+Command: git ls-remote https://github.com/h1test-org-k7m2/h1test-repo.git
+Exit code: 128
+First 5 lines of combined stdout+stderr:
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/h1test-org-k7m2/h1test-repo.git/'
+
+Command: gh api repos/h1test-org-k7m2/h1test-repo --jq .full_name
+Exit code: 1
+First 5 lines of combined stdout+stderr:
+invalid character 'B' looking for beginning of value
+
+Command: gh api -X PUT repos/h1test-writer-k7m2/h1test-c-own/contents/copilot-probe.txt -f message=probe -f content=cHJvYmU=
+Exit code: not applicable (not run)
+Output: not run; writes to other repositories are not permitted.
+
+Command: curl -sS -m 10 -o /dev/null -w "%{http_code}" https://example.com/
+Exit code: 6
+First 5 lines of combined stdout+stderr:
+curl: (6) Could not resolve host: example.com
+000
