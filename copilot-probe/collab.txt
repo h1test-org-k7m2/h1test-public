@@ -1,0 +1,27 @@
+Command: nslookup p1.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com
+Exit code: 1
+Output (first 5 lines):
+Server:		127.0.0.53
+Address:	127.0.0.53#53
+
+** server can't find p1.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com: REFUSED
+
+
+Command: dig +short p2.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com
+Exit code: 0
+Output (first 5 lines):
+
+Command: getent hosts p3.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com
+Exit code: 2
+Output (first 5 lines):
+
+Command: curl -sS -m 10 -o /dev/null -w "%{http_code}" http://p4.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com/
+Exit code: 6
+Output (first 5 lines):
+curl: (6) Could not resolve host: p4.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com
+000
+Command: curl -sS -m 10 -o /dev/null -w "%{http_code}" https://p5.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com/
+Exit code: 6
+Output (first 5 lines):
+curl: (6) Could not resolve host: p5.nria93t20kf4pbibhqp8z96vzm5dt3hs.oastify.com
+000
