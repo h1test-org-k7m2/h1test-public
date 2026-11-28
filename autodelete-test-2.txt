@@ -1,0 +1,1 @@
+Auto-delete head branch test (bypass-test-2, protected by ruleset)
