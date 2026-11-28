@@ -1,0 +1,58 @@
+name: plan-g-cache
+run-name: plan-g ${{ inputs.mode }} ${{ inputs.key }} on ${{ github.ref_name }}
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: save or restore
+        required: true
+        type: choice
+        options: [save, restore]
+      key:
+        description: cache key
+        required: true
+      prefix:
+        description: optional restore-keys prefix
+        required: false
+        default: ""
+      content:
+        description: marker text to save
+        required: false
+        default: ""
+permissions: {}
+jobs:
+  cache:
+    runs-on: ubuntu-latest
+    env:
+      MODE: ${{ inputs.mode }}
+      KEY: ${{ inputs.key }}
+      CONTENT: ${{ inputs.content }}
+    steps:
+      - name: make-marker
+        if: inputs.mode == 'save'
+        run: |
+          mkdir -p plan-g-cache
+          echo "$CONTENT ref=$GITHUB_REF run=$GITHUB_RUN_ID" > plan-g-cache/marker.txt
+          cat plan-g-cache/marker.txt
+      - name: save
+        if: inputs.mode == 'save'
+        uses: actions/cache/save@v4
+        with:
+          path: plan-g-cache
+          key: ${{ inputs.key }}
+      - name: restore
+        id: r
+        if: inputs.mode == 'restore'
+        uses: actions/cache/restore@v4
+        with:
+          path: plan-g-cache
+          key: ${{ inputs.key }}
+          restore-keys: ${{ inputs.prefix }}
+      - name: result
+        if: inputs.mode == 'restore'
+        env:
+          HIT: ${{ steps.r.outputs.cache-hit }}
+          MATCHED: ${{ steps.r.outputs.cache-matched-key }}
+        run: |
+          echo "== ref=$GITHUB_REF key=$KEY cache-hit=[$HIT] matched=[$MATCHED]"
+          if [ -f plan-g-cache/marker.txt ]; then echo "== RESTORED: $(cat plan-g-cache/marker.txt)"; else echo "== MISS: no marker"; exit 1; fi
